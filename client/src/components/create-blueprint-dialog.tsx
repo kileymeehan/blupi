@@ -27,27 +27,48 @@ const STATE_OPTIONS: { value: BoardState; label: string; hint: string }[] = [
   { value: 'future', label: 'Future state', hint: 'An experience you are proposing' },
 ];
 
+// Shared look for this dialog, matching the app's Bauhaus cards and buttons:
+// 2px reef-slate outlines, hard offset shadows, uppercase bold labels.
+const FIELD_CLASS =
+  "rounded border-2 border-ds-line-strong bg-ds-surface text-[15px] text-ds-ink placeholder:text-ds-ink-muted focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-ds-accent focus-visible:shadow-[2px_2px_0px_0px_var(--ds-accent)] transition-shadow";
+const LABEL_CLASS = "block text-xs font-black uppercase tracking-widest text-ds-ink";
+const PRIMARY_BUTTON_CLASS =
+  "bg-ds-accent text-ds-accent-contrast disabled:opacity-100 disabled:bg-ds-sunken disabled:text-ds-ink-muted disabled:border-ds-line disabled:shadow-none";
+
 function StatePicker({ value, onChange, disabled }: { value: BoardState; onChange: (v: BoardState) => void; disabled?: boolean }) {
   return (
-    <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Blueprint state">
-      {STATE_OPTIONS.map((opt) => (
-        <button
-          key={opt.value}
-          type="button"
-          role="radio"
-          aria-checked={value === opt.value}
-          disabled={disabled}
-          onClick={() => onChange(opt.value)}
-          className={`rounded border px-3 py-2 text-left transition-colors ${
-            value === opt.value
-              ? 'border-ds-accent bg-[color-mix(in_srgb,var(--ds-accent)_5%,transparent)]'
-              : 'border-ds-line hover:border-[color-mix(in_srgb,var(--ds-accent)_50%,transparent)]'
-          }`}
-        >
-          <div className="text-sm font-semibold text-ds-ink">{opt.label}</div>
-          <div className="text-xs text-ds-ink-muted">{opt.hint}</div>
-        </button>
-      ))}
+    <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Blueprint state">
+      {STATE_OPTIONS.map((opt) => {
+        const selected = value === opt.value;
+        return (
+          <button
+            key={opt.value}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            disabled={disabled}
+            onClick={() => onChange(opt.value)}
+            className={`flex items-start gap-3 rounded border-2 px-3 py-2.5 text-left transition-all disabled:opacity-60 ${
+              selected
+                ? 'border-ds-accent bg-ds-accent-soft shadow-[3px_3px_0px_0px_var(--ds-accent)]'
+                : 'border-ds-line-strong bg-ds-surface hover:bg-ds-hover'
+            }`}
+          >
+            <span
+              aria-hidden
+              className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${
+                selected ? 'border-ds-accent' : 'border-ds-line-strong'
+              }`}
+            >
+              {selected && <span className="h-2 w-2 rounded-full bg-ds-accent" />}
+            </span>
+            <span>
+              <span className="block text-[15px] font-bold text-ds-ink">{opt.label}</span>
+              <span className="block text-[13px] text-ds-ink-soft">{opt.hint}</span>
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -178,10 +199,14 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
 
   return (
     <Dialog open={open} onOpenChange={(next) => !draftBlueprint.isPending && onOpenChange(next)}>
-      <DialogContent className={mode === 'describe' ? 'sm:max-w-2xl' : undefined}>
-        <DialogHeader>
-          <DialogTitle className="text-ds-ink text-xl font-semibold">Create New Blueprint</DialogTitle>
-          <DialogDescription className="text-ds-ink-muted">
+      <DialogContent
+        className={`gap-5 rounded border-2 border-ds-line-strong bg-ds-surface text-ds-ink shadow-[6px_6px_0px_0px_var(--ds-shadow)] sm:rounded [&>button:last-child]:opacity-100 [&>button:last-child]:text-ds-ink [&>button:last-child>svg]:h-5 [&>button:last-child>svg]:w-5 ${
+          mode === 'describe' ? 'sm:max-w-2xl' : ''
+        }`}
+      >
+        <DialogHeader className="space-y-1">
+          <DialogTitle className="text-ds-ink text-2xl font-black tracking-tight">Create New Blueprint</DialogTitle>
+          <DialogDescription className="text-[15px] text-ds-ink-soft">
             {mode === 'describe'
               ? 'Describe the journey and AI drafts the blueprint for you to edit'
               : 'Create a new blueprint to design your workflow'}
@@ -189,7 +214,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
         </DialogHeader>
 
         {aiAvailable && (
-          <div className="flex rounded-md bg-gray-100 p-1" role="tablist">
+          <div className="flex rounded border-2 border-ds-line-strong bg-ds-sunken p-1" role="tablist">
             {([['blank', 'Start blank'], ['describe', 'Describe it']] as const).map(([value, label]) => (
               <button
                 key={value}
@@ -198,11 +223,11 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 aria-selected={mode === value}
                 disabled={busy}
                 onClick={() => setMode(value)}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-                  mode === value ? 'bg-white text-ds-ink shadow-sm' : 'text-ds-ink-muted hover:text-ds-ink'
+                className={`flex flex-1 items-center justify-center gap-2 rounded-sm px-3 py-2 text-xs font-black uppercase tracking-widest transition-colors ${
+                  mode === value ? 'bg-ds-ink text-ds-surface' : 'text-ds-ink-soft hover:bg-ds-hover hover:text-ds-ink'
                 }`}
               >
-                {value === 'describe' && <Sparkles className="h-3.5 w-3.5" />}
+                {value === 'describe' && <Sparkles className="h-4 w-4" />}
                 {label}
               </button>
             ))}
@@ -211,7 +236,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
 
         {mode === 'describe' && aiAvailable ? (
           <form
-            className="space-y-4"
+            className="space-y-5"
             onSubmit={(e) => {
               e.preventDefault();
               if (!tooShort) draftBlueprint.mutate();
@@ -220,7 +245,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
             <StatePicker value={state} onChange={setState} disabled={busy} />
 
             <div className="space-y-2">
-              <label htmlFor="ai-description" className="text-sm font-medium text-ds-ink">
+              <label htmlFor="ai-description" className={LABEL_CLASS}>
                 {state === 'future' ? 'Describe the experience you want' : 'Describe how the journey works'}
               </label>
               <Textarea
@@ -228,47 +253,56 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 disabled={busy}
-                rows={9}
+                rows={8}
                 maxLength={20000}
                 placeholder={state === 'future'
                   ? 'Walk through the proposed journey step by step: what the customer does, what happens behind the scenes, and what should be different from today.'
                   : 'Walk through the journey step by step, or paste interview notes, support tickets or part of a spec. Mention problems customers run into.'}
-                className="border-ds-line focus-visible:ring-[color-mix(in_srgb,var(--ds-accent)_30%,transparent)] placeholder:text-[color-mix(in_srgb,var(--ds-ink-muted)_50%,transparent)] resize-y"
+                className={`${FIELD_CLASS} resize-y leading-relaxed`}
               />
-              <p className="text-xs text-ds-ink-muted">
-                Problems your text describes become friction cards. Anything the AI infers becomes a hypothesis or question, and every AI card is tagged until someone edits it.
-              </p>
+              <div className="flex items-start gap-2.5 rounded border-2 border-[color:var(--ds-ai-line)] bg-[color:var(--ds-ai-bg)] px-3 py-2.5 text-[13px] leading-snug text-ds-ink-soft">
+                <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--ds-ai-fg)]" aria-hidden />
+                <p>
+                  Problems your text describes become <strong className="font-bold text-ds-ink">friction cards</strong>. Anything the AI infers becomes a <strong className="font-bold text-ds-ink">hypothesis</strong> or <strong className="font-bold text-ds-ink">question</strong>, and every AI card is tagged until someone edits it.
+                </p>
+              </div>
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="ai-name" className="text-sm font-medium text-ds-ink">Name</label>
+              <label htmlFor="ai-name" className={LABEL_CLASS}>
+                Name <span className="font-bold normal-case tracking-normal text-ds-ink-muted">(optional)</span>
+              </label>
               <Input
                 id="ai-name"
                 value={aiName}
                 onChange={(e) => setAiName(e.target.value)}
                 disabled={busy}
-                placeholder="Optional. AI will suggest one"
-                className="border-ds-line focus-visible:ring-[color-mix(in_srgb,var(--ds-accent)_30%,transparent)] placeholder:text-[color-mix(in_srgb,var(--ds-ink-muted)_50%,transparent)]"
+                placeholder="Leave blank and AI will suggest one"
+                className={`${FIELD_CLASS} h-11`}
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2">
-              {draftBlueprint.isPending && (
-                <span className="mr-auto text-xs text-ds-ink-muted">This usually takes 20–40 seconds…</span>
-              )}
+            <div className="flex items-center justify-end gap-3 border-t-2 border-ds-line pt-5">
+              <span className="mr-auto text-[13px] text-ds-ink-soft" aria-live="polite">
+                {draftBlueprint.isPending
+                  ? 'This usually takes 20–40 seconds…'
+                  : tooShort
+                    ? 'Add a few sentences to get started'
+                    : ''}
+              </span>
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => onOpenChange(false)}
                 disabled={busy}
-                className="border-ds-line text-ds-ink hover:bg-[color-mix(in_srgb,var(--ds-surface-hover)_20%,transparent)] hover:border-ds-accent"
+                className="bg-ds-surface text-ds-ink"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={busy || tooShort}
-                className="bg-ds-accent hover:bg-ds-ink text-white"
+                className={PRIMARY_BUTTON_CLASS}
               >
                 {draftBlueprint.isPending ? (
                   <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Drafting…</>
@@ -280,7 +314,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
           </form>
         ) : (
           <Form {...form}>
-            <form onSubmit={form.handleSubmit((data) => createBlueprint.mutate(data))} className="space-y-4">
+            <form onSubmit={form.handleSubmit((data) => createBlueprint.mutate(data))} className="space-y-5">
               <StatePicker value={state} onChange={setState} disabled={busy} />
 
               <FormField
@@ -288,11 +322,11 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-ds-ink">Name</FormLabel>
+                    <FormLabel className={LABEL_CLASS}>Name</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="Enter blueprint name"
-                        className="border-ds-line focus-visible:ring-[color-mix(in_srgb,var(--ds-accent)_30%,transparent)] placeholder:text-[color-mix(in_srgb,var(--ds-ink-muted)_50%,transparent)]"
+                        className={`${FIELD_CLASS} h-11`}
                         {...field}
                       />
                     </FormControl>
@@ -306,13 +340,15 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-ds-ink">Description</FormLabel>
+                    <FormLabel className={LABEL_CLASS}>
+                      Description <span className="font-bold normal-case tracking-normal text-ds-ink-muted">(optional)</span>
+                    </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Enter blueprint description (optional)"
+                        placeholder="What is this blueprint about?"
                         value={field.value || ''}
                         onChange={field.onChange}
-                        className="border-ds-line focus-visible:ring-[color-mix(in_srgb,var(--ds-accent)_30%,transparent)] placeholder:text-[color-mix(in_srgb,var(--ds-ink-muted)_50%,transparent)]"
+                        className={`${FIELD_CLASS} h-11`}
                       />
                     </FormControl>
                     <FormMessage />
@@ -320,20 +356,20 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 )}
               />
 
-              <div className="flex justify-end space-x-2">
+              <div className="flex justify-end gap-3 border-t-2 border-ds-line pt-5">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => onOpenChange(false)}
                   disabled={busy}
-                  className="border-ds-line text-ds-ink hover:bg-[color-mix(in_srgb,var(--ds-surface-hover)_20%,transparent)] hover:border-ds-accent"
+                  className="bg-ds-surface text-ds-ink"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={busy}
-                  className="bg-ds-accent hover:bg-ds-ink text-white"
+                  className={PRIMARY_BUTTON_CLASS}
                 >
                   {createBlueprint.isPending ? "Creating..." : "Create Blueprint"}
                 </Button>
