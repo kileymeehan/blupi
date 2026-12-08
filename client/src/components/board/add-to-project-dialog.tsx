@@ -137,7 +137,8 @@ export default function AddToProjectDialog({ open, onOpenChange, boardId }: AddT
                 </Button>
 
                 <Button
-                  className="w-full bg-amber-600 hover:bg-amber-700"
+                  variant="primary"
+                  className="w-full"
                   onClick={handleSubmit}
                   disabled={!selectedProject || addToProjectMutation.isPending}
                 >
@@ -177,7 +178,8 @@ export default function AddToProjectDialog({ open, onOpenChange, boardId }: AddT
                 </Button>
 
                 <Button
-                  className="w-full bg-amber-600 hover:bg-amber-700"
+                  variant="primary"
+                  className="w-full"
                   onClick={handleSubmit}
                   disabled={!newProjectName.trim() || createProjectMutation.isPending}
                 >

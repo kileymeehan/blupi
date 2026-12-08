@@ -1,6 +1,5 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { PendoCSVImport } from './pendo-csv-import';
-import { Upload } from 'lucide-react';
 
 interface PendoImportDialogProps {
   isOpen: boolean;
@@ -17,11 +16,8 @@ export function PendoImportDialog({ isOpen, onOpenChange }: PendoImportDialogPro
             Create a customer journey blueprint from Pendo funnel data
           </DialogDescription>
         </DialogHeader>
-        <div className="py-2">
-          <div className="flex items-center gap-2 text-sm font-medium mb-4">
-            <Upload className="h-4 w-4" />
-            CSV Upload
-          </div>
+        {/* The wizard renders each step as a Card; flatten it so the modal is the only frame. */}
+        <div className="[&>div]:max-w-none [&>div]:rounded-none [&>div]:border-0 [&>div]:bg-transparent [&>div]:shadow-none [&>div>div]:px-0 [&>div>div:first-child]:pt-0 [&>div>div:last-child]:pb-0 [&>div>div:last-child]:border-t-2 [&>div>div:last-child]:border-ds-line [&>div>div:last-child]:pt-5 [&_h3]:text-base [&_h3]:font-black [&_h3]:uppercase [&_h3]:tracking-widest">
           <PendoCSVImport onClose={() => onOpenChange(false)} />
         </div>
       </DialogContent>

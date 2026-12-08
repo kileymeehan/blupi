@@ -210,7 +210,7 @@ export function AttachmentDialog({
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle className="text-ds-ink text-xl font-semibold">Attachments</DialogTitle>
+            <DialogTitle>Attachments</DialogTitle>
           </DialogHeader>
 
           <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mt-4">
@@ -245,7 +245,7 @@ export function AttachmentDialog({
                 />
               </div>
               <Button
-                className="w-full bg-ds-accent hover:bg-ds-ink text-white"
+                variant="primary" className="w-full"
                 onClick={handleAddLink}
                 disabled={!url}
               >

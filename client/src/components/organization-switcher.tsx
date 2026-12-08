@@ -237,7 +237,7 @@ export function OrganizationSwitcher() {
             <Button
               onClick={handleCreateOrg}
               disabled={!newOrgName.trim() || createOrganization.isPending}
-              className="bg-ds-accent hover:bg-ds-ink"
+              variant="primary"
               data-testid="button-create-org"
             >
               {createOrganization.isPending && (

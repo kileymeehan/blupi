@@ -78,10 +78,10 @@ export function InvitePeopleDialog({
     <Dialog open={open} onOpenChange={(next) => { onOpenChange(next); if (!next) reset(); }}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-ds-ink text-xl font-semibold">
+          <DialogTitle>
             {projectName ? `Invite to ${projectName}` : "Invite people"}
           </DialogTitle>
-          <DialogDescription className="text-ds-ink-muted">
+          <DialogDescription>
             {projectName
               ? "They'll join the workspace and this project."
               : "They'll join this workspace and can be added to its projects."}
@@ -97,7 +97,7 @@ export function InvitePeopleDialog({
             </p>
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={reset}>Invite someone else</Button>
-              <Button className="bg-ds-accent hover:bg-ds-ink text-white" onClick={() => onOpenChange(false)}>Done</Button>
+              <Button variant="primary" onClick={() => onOpenChange(false)}>Done</Button>
             </div>
           </div>
         ) : result?.type === "invited" ? (
@@ -116,7 +116,7 @@ export function InvitePeopleDialog({
             )}
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={reset}>Invite someone else</Button>
-              <Button className="bg-ds-accent hover:bg-ds-ink text-white" onClick={() => onOpenChange(false)}>Done</Button>
+              <Button variant="primary" onClick={() => onOpenChange(false)}>Done</Button>
             </div>
           </div>
         ) : (
@@ -167,7 +167,7 @@ export function InvitePeopleDialog({
             {invite.error && <p className="text-sm text-ds-danger" role="alert">{(invite.error as Error).message}</p>}
             <div className="flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-              <Button type="submit" disabled={invite.isPending || !email} className="bg-ds-accent hover:bg-ds-ink text-white">
+              <Button type="submit" disabled={invite.isPending || !email} variant="primary">
                 {invite.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Create invite
               </Button>

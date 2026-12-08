@@ -676,9 +676,9 @@ export function PendoCSVImport({ onClose }: PendoCSVImportProps) {
             Back
           </Button>
           <Button 
+            variant="primary"
             onClick={createBlueprintFromCSV} 
             disabled={isLoading}
-            className="bg-blue-600 hover:bg-blue-700"
           >
             {isLoading ? (
               <>
@@ -708,7 +708,7 @@ export function PendoCSVImport({ onClose }: PendoCSVImportProps) {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label>Data Orientation</Label>
+            <Label className="blupi-field-label">Data Orientation</Label>
             <RadioGroup value={orientation} onValueChange={(value) => setOrientation(value as 'rows' | 'columns')}>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="columns" id="columns" />
@@ -725,7 +725,7 @@ export function PendoCSVImport({ onClose }: PendoCSVImportProps) {
           <Button variant="outline" onClick={handleBack}>
             Back
           </Button>
-          <Button onClick={createBlueprintFromCSV} disabled={isLoading}>
+          <Button variant="primary" onClick={createBlueprintFromCSV} disabled={isLoading}>
             {isLoading ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -763,7 +763,7 @@ export function PendoCSVImport({ onClose }: PendoCSVImportProps) {
         </div>
         
         <div className="space-y-2">
-          <Label htmlFor="csvFile">Pendo Funnel CSV</Label>
+          <Label htmlFor="csvFile" className="blupi-field-label">Pendo Funnel CSV</Label>
           <div className="flex items-center gap-2">
             <Input
               id="csvFile"
@@ -822,6 +822,7 @@ export function PendoCSVImport({ onClose }: PendoCSVImportProps) {
           Cancel
         </Button>
         <Button 
+          variant="primary"
           onClick={handleNext} 
           disabled={!file || !blueprintName.trim() || isAnalyzing}
         >

@@ -129,6 +129,7 @@ export function BoardImportDialog({ projectId, onSuccess, open, onOpenChange }: 
             </Button>
             <Button
               type="submit"
+              variant="primary"
               disabled={!isValidSheetUrl || importMutation.isPending}
             >
               {importMutation.isPending ? (

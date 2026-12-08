@@ -10,9 +10,10 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-ds-chrome text-white border-2 border-[color:var(--card-border)] rounded shadow-[2px_2px_0px_0px_var(--card-shadow)] hover:bg-ds-pop hover:text-ds-ink hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all uppercase font-black tracking-widest",
+        primary: "bg-ds-accent text-ds-accent-contrast border-2 border-[color:var(--card-border)] rounded shadow-[2px_2px_0px_0px_var(--card-shadow)] hover:bg-ds-pop hover:text-ds-ink hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all uppercase font-black tracking-widest disabled:opacity-100 disabled:bg-ds-sunken disabled:text-ds-ink-muted disabled:border-ds-line disabled:shadow-none",
         "primary-cta": "bg-ds-success hover:bg-ds-pop hover:text-ds-ink text-white font-black uppercase tracking-widest rounded border-2 border-[color:var(--card-border)] shadow-[2px_2px_0px_0px_var(--card-shadow)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90 rounded border-2 border-[color:var(--card-border)] shadow-[2px_2px_0px_0px_var(--card-shadow)]",
+          "bg-ds-danger text-white rounded border-2 border-[color:var(--card-border)] shadow-[2px_2px_0px_0px_var(--card-shadow)] hover:brightness-110 hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all uppercase font-black tracking-widest",
         outline:
           "border-2 border-[color:var(--card-border)] bg-background hover:bg-ds-pop hover:text-ds-ink rounded shadow-[2px_2px_0px_0px_var(--card-shadow)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all uppercase font-black tracking-widest",
         secondary:

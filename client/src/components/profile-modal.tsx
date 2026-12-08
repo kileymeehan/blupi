@@ -160,10 +160,10 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md border-2 border-[color:var(--card-border)] rounded shadow-[4px_4px_0px_0px_var(--card-shadow)]">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader className="border-b-2 border-[color:var(--card-border)] pb-4">
-          <DialogTitle className="text-ds-ink font-black uppercase tracking-tight">Profile Settings</DialogTitle>
-          <DialogDescription className="text-gray-600">
+          <DialogTitle>Profile Settings</DialogTitle>
+          <DialogDescription>
             Manage your account settings and preferences
           </DialogDescription>
         </DialogHeader>
@@ -273,9 +273,9 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
                 Cancel account
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent className="border-2 border-[color:var(--card-border)] rounded shadow-[4px_4px_0px_0px_var(--card-shadow)]">
+            <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle className="font-black uppercase tracking-tight text-ds-ink">Cancel your account?</AlertDialogTitle>
+                <AlertDialogTitle>Cancel your account?</AlertDialogTitle>
                 <AlertDialogDescription>
                   This action cannot be undone. This will permanently cancel your
                   account and remove your data from our servers.

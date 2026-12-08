@@ -180,8 +180,8 @@ function CreateFutureStateDialog({
     <Dialog open={open} onOpenChange={(next) => !pending && onOpenChange(next)}>
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-ds-ink text-xl font-semibold">New future state</DialogTitle>
-          <DialogDescription className="text-ds-ink-muted">
+          <DialogTitle>New future state</DialogTitle>
+          <DialogDescription>
             A separate blueprint linked to “{currentName}”, so you can switch between them and compare.
           </DialogDescription>
         </DialogHeader>
@@ -218,7 +218,7 @@ function CreateFutureStateDialog({
             <Button
               disabled={pending}
               onClick={() => create.mutate("ai")}
-              className="bg-ds-accent hover:bg-ds-ink text-white"
+              variant="primary"
             >
               {aiPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
               {aiPending ? "Drafting…" : "Draft with AI"}

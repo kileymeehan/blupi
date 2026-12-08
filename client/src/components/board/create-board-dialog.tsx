@@ -117,7 +117,7 @@ export default function CreateBoardDialog({ open, onOpenChange }: CreateBoardDia
               )}
             />
 
-            <Button type="submit" className="w-full">
+            <Button type="submit" variant="primary" className="w-full">
               Create Blueprint
             </Button>
           </form>

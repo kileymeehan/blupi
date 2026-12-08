@@ -120,7 +120,7 @@ export function CreateProjectDialog({ open, onOpenChange }: CreateProjectDialogP
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <FormField
               control={form.control}
               name="name"
@@ -144,10 +144,12 @@ export function CreateProjectDialog({ open, onOpenChange }: CreateProjectDialogP
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>
+                    Description <span className="font-bold normal-case tracking-normal text-ds-ink-muted">(optional)</span>
+                  </FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="Enter project description (optional)" 
+                      placeholder="What is this project about?" 
                       value={field.value || ''} 
                       onChange={field.onChange} 
                     />
@@ -162,10 +164,10 @@ export function CreateProjectDialog({ open, onOpenChange }: CreateProjectDialogP
               name="color"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Project Color</FormLabel>
+                  <FormLabel className="blupi-field-label">Project Color</FormLabel>
                   <div className="flex items-center gap-2">
                     <div 
-                      className="w-10 h-10 rounded-md border cursor-pointer transition-transform hover:scale-105"
+                      className="w-10 h-10 shrink-0 rounded border-2 border-ds-line-strong cursor-pointer shadow-[2px_2px_0px_0px_var(--ds-shadow)] transition-transform hover:scale-105"
                       style={{ backgroundColor: field.value }}
                       onClick={() => setColorPickerOpen(!colorPickerOpen)}
                     />
@@ -174,8 +176,8 @@ export function CreateProjectDialog({ open, onOpenChange }: CreateProjectDialogP
                         {projectColors.map((color) => (
                           <div
                             key={color}
-                            className={`w-8 h-8 rounded-md border cursor-pointer transition-transform hover:scale-105 ${
-                              field.value === color ? 'ring-2 ring-offset-2 ring-primary' : ''
+                            className={`w-8 h-8 rounded border-2 cursor-pointer transition-transform hover:scale-105 ${
+                              field.value === color ? 'border-ds-ink ring-2 ring-offset-2 ring-ds-accent' : 'border-ds-line-strong'
                             }`}
                             style={{ backgroundColor: color }}
                             onClick={() => {
@@ -186,8 +188,8 @@ export function CreateProjectDialog({ open, onOpenChange }: CreateProjectDialogP
                           />
                         ))}
                         <div
-                          className={`w-8 h-8 rounded-md border cursor-pointer transition-transform hover:scale-105 flex items-center justify-center ${
-                            showCustomPicker ? 'ring-2 ring-offset-2 ring-primary' : ''
+                          className={`w-8 h-8 rounded border-2 border-ds-line-strong bg-ds-surface text-ds-ink cursor-pointer transition-transform hover:scale-105 flex items-center justify-center ${
+                            showCustomPicker ? 'ring-2 ring-offset-2 ring-ds-accent' : ''
                           }`}
                           onClick={() => setShowCustomPicker(!showCustomPicker)}
                         >
@@ -214,7 +216,7 @@ export function CreateProjectDialog({ open, onOpenChange }: CreateProjectDialogP
               )}
             />
 
-            <div className="flex justify-end space-x-2">
+            <div className="flex justify-end gap-3 border-t-2 border-ds-line pt-5">
               <Button
                 type="button"
                 variant="outline"
@@ -223,7 +225,7 @@ export function CreateProjectDialog({ open, onOpenChange }: CreateProjectDialogP
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={createProject.isPending}>
+              <Button type="submit" variant="primary" disabled={createProject.isPending}>
                 {createProject.isPending ? "Creating..." : "Create Project"}
               </Button>
             </div>

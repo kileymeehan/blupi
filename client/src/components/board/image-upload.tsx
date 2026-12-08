@@ -477,7 +477,7 @@ export default function ImageUpload({
         <DialogContent className="max-w-4xl max-h-[90vh] p-0">
           <DialogHeader className="p-6 pb-4">
             <div className="flex items-center justify-between">
-              <DialogTitle className="text-lg font-semibold">
+              <DialogTitle>
                 Image View
               </DialogTitle>
               <Button

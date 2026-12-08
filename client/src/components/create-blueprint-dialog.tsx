@@ -27,13 +27,7 @@ const STATE_OPTIONS: { value: BoardState; label: string; hint: string }[] = [
   { value: 'future', label: 'Future state', hint: 'An experience you are proposing' },
 ];
 
-// Shared look for this dialog, matching the app's Bauhaus cards and buttons:
-// 2px reef-slate outlines, hard offset shadows, uppercase bold labels.
-const FIELD_CLASS =
-  "rounded border-2 border-ds-line-strong bg-ds-surface text-[15px] text-ds-ink placeholder:text-ds-ink-muted focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-ds-accent focus-visible:shadow-[2px_2px_0px_0px_var(--ds-accent)] transition-shadow";
-const LABEL_CLASS = "block text-xs font-black uppercase tracking-widest text-ds-ink";
-const PRIMARY_BUTTON_CLASS =
-  "bg-ds-accent text-ds-accent-contrast disabled:opacity-100 disabled:bg-ds-sunken disabled:text-ds-ink-muted disabled:border-ds-line disabled:shadow-none";
+// Frame, fields and labels come from the shared dialog styles (.blupi-modal in index.css).
 
 function StatePicker({ value, onChange, disabled }: { value: BoardState; onChange: (v: BoardState) => void; disabled?: boolean }) {
   return (
@@ -200,13 +194,11 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
   return (
     <Dialog open={open} onOpenChange={(next) => !draftBlueprint.isPending && onOpenChange(next)}>
       <DialogContent
-        className={`gap-5 rounded border-2 border-ds-line-strong bg-ds-surface text-ds-ink shadow-[6px_6px_0px_0px_var(--ds-shadow)] sm:rounded [&>button:last-child]:opacity-100 [&>button:last-child]:text-ds-ink [&>button:last-child>svg]:h-5 [&>button:last-child>svg]:w-5 ${
-          mode === 'describe' ? 'sm:max-w-2xl' : ''
-        }`}
+        className={mode === 'describe' ? 'sm:max-w-2xl' : undefined}
       >
         <DialogHeader className="space-y-1">
-          <DialogTitle className="text-ds-ink text-2xl font-black tracking-tight">Create New Blueprint</DialogTitle>
-          <DialogDescription className="text-[15px] text-ds-ink-soft">
+          <DialogTitle>Create New Blueprint</DialogTitle>
+          <DialogDescription>
             {mode === 'describe'
               ? 'Describe the journey and AI drafts the blueprint for you to edit'
               : 'Create a new blueprint to design your workflow'}
@@ -245,7 +237,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
             <StatePicker value={state} onChange={setState} disabled={busy} />
 
             <div className="space-y-2">
-              <label htmlFor="ai-description" className={LABEL_CLASS}>
+              <label htmlFor="ai-description">
                 {state === 'future' ? 'Describe the experience you want' : 'Describe how the journey works'}
               </label>
               <Textarea
@@ -258,7 +250,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 placeholder={state === 'future'
                   ? 'Walk through the proposed journey step by step: what the customer does, what happens behind the scenes, and what should be different from today.'
                   : 'Walk through the journey step by step, or paste interview notes, support tickets or part of a spec. Mention problems customers run into.'}
-                className={`${FIELD_CLASS} resize-y leading-relaxed`}
+                className="resize-y leading-relaxed"
               />
               <div className="flex items-start gap-2.5 rounded border-2 border-[color:var(--ds-ai-line)] bg-[color:var(--ds-ai-bg)] px-3 py-2.5 text-[13px] leading-snug text-ds-ink-soft">
                 <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--ds-ai-fg)]" aria-hidden />
@@ -269,7 +261,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="ai-name" className={LABEL_CLASS}>
+              <label htmlFor="ai-name">
                 Name <span className="font-bold normal-case tracking-normal text-ds-ink-muted">(optional)</span>
               </label>
               <Input
@@ -278,7 +270,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 onChange={(e) => setAiName(e.target.value)}
                 disabled={busy}
                 placeholder="Leave blank and AI will suggest one"
-                className={`${FIELD_CLASS} h-11`}
+                className="h-11"
               />
             </div>
 
@@ -302,7 +294,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
               <Button
                 type="submit"
                 disabled={busy || tooShort}
-                className={PRIMARY_BUTTON_CLASS}
+                variant="primary"
               >
                 {draftBlueprint.isPending ? (
                   <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Drafting…</>
@@ -322,11 +314,11 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className={LABEL_CLASS}>Name</FormLabel>
+                    <FormLabel>Name</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="Enter blueprint name"
-                        className={`${FIELD_CLASS} h-11`}
+                        className="h-11"
                         {...field}
                       />
                     </FormControl>
@@ -340,7 +332,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className={LABEL_CLASS}>
+                    <FormLabel>
                       Description <span className="font-bold normal-case tracking-normal text-ds-ink-muted">(optional)</span>
                     </FormLabel>
                     <FormControl>
@@ -348,7 +340,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                         placeholder="What is this blueprint about?"
                         value={field.value || ''}
                         onChange={field.onChange}
-                        className={`${FIELD_CLASS} h-11`}
+                        className="h-11"
                       />
                     </FormControl>
                     <FormMessage />
@@ -369,7 +361,7 @@ export function CreateBlueprintDialog({ open, onOpenChange, projectId }: CreateB
                 <Button
                   type="submit"
                   disabled={busy}
-                  className={PRIMARY_BUTTON_CLASS}
+                  variant="primary"
                 >
                   {createBlueprint.isPending ? "Creating..." : "Create Blueprint"}
                 </Button>

@@ -722,7 +722,7 @@ export function MetricsDialog({
         
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button onClick={handleSubmit} disabled={loading || isConnecting}>
+          <Button variant="primary" onClick={handleSubmit} disabled={loading || isConnecting}>
             <TableIcon className="h-4 w-4 mr-2" />
             {loading || isConnecting ? 'Saving...' : 'Save'}
           </Button>

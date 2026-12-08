@@ -233,7 +233,7 @@ export function ProjectMembers({ projectId, projectName }: ProjectMembersProps) 
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 mt-6">
+            <div className="flex items-center justify-end gap-3 border-t-2 border-ds-line pt-5">
               {canInvite && (
                 <Button
                   variant="ghost"
@@ -243,11 +243,11 @@ export function ProjectMembers({ projectId, projectName }: ProjectMembersProps) 
                   Invite by email
                 </Button>
               )}
-              <Button className="bauhaus-btn" onClick={() => setAssignDialogOpen(false)}>
+              <Button variant="outline" onClick={() => setAssignDialogOpen(false)}>
                 Cancel
               </Button>
               <Button 
-                className="bauhaus-btn-blue"
+                variant="primary"
                 onClick={handleAssignMember}
                 disabled={!selectedUserId || assignMemberMutation.isPending || availableMembers.length === 0}
               >

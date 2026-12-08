@@ -711,3 +711,48 @@
 @media (prefers-reduced-motion: reduce) {
   .card-enter { animation: none; }
 }
+
+/* ---------- Modals (DialogContent / AlertDialogContent add .blupi-modal) ----------
+   Fields and their labels inside any modal get the Bauhaus look:
+   2px slate outlines, accent focus with a hard offset, uppercase bold labels.
+   Descendant selectors so they win over per-field utility classes. */
+.blupi-modal :is(
+  input:not([type="checkbox"], [type="radio"], [type="color"], [type="range"], [type="file"], [type="hidden"], [cmdk-input]),
+  textarea,
+  select,
+  button[role="combobox"]
+) {
+  border: 2px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  background-color: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: 15px;
+  transition: box-shadow var(--ds-fast) var(--ds-ease), border-color var(--ds-fast) var(--ds-ease);
+}
+.blupi-modal :is(input, textarea)::placeholder {
+  color: var(--ds-ink-muted);
+  opacity: 1;
+}
+.blupi-modal :is(input, textarea, select, button[role="combobox"]):focus {
+  outline: none;
+  border-color: var(--ds-accent);
+  box-shadow: 2px 2px 0 0 var(--ds-accent);
+}
+.blupi-modal :is(input, textarea, select, button[role="combobox"]):disabled {
+  opacity: 0.6;
+}
+/* A label directly before a text field (shadcn FormLabel + FormControl, or label + input) */
+.blupi-modal label:has(+ :is(
+  input:not([type="checkbox"], [type="radio"], [type="color"], [type="range"], [type="file"], [type="hidden"]),
+  textarea,
+  select,
+  button[role="combobox"]
+)),
+.blupi-modal .blupi-field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ds-ink);
+}
