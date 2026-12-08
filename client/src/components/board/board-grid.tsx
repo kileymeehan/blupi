@@ -89,6 +89,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { ToastAction } from "@/components/ui/toast";
 import { captureBlocks, describe as describeDeleted, restore, type DeletedItems } from "./undo-deletes";
+import { renumberSteps } from "./step-numbering";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -815,6 +816,9 @@ export default function BoardGrid({
 
       const [movedColumn] = sourcePhase.columns.splice(source.index, 1);
       destPhase.columns.splice(destination.index, 0, movedColumn);
+
+      // "Step 1", "Step 2"… follow their new positions; custom names don't change
+      renumberSteps(newPhases, [sourcePhaseIndex, destPhaseIndex]);
 
       const blocks = structuredClone(board.blocks);
       blocks.forEach((block) => {
